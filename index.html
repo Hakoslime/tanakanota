@@ -80,12 +80,19 @@ p { margin: 0; }
 .hero h1 .nw { white-space: nowrap; }
 .hero h1 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
 .hero .lead { color: var(--muted); font-size: 16px; max-width: 32em; margin-bottom: 22px; }
-.levels { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; font-size: 14px; font-weight: 700; }
-.levels .lv { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; }
-.levels .lv.top { border-color: var(--accent); color: var(--accent); }
-.levels .arrow { width: 64px; height: 2px; background: var(--accent); position: relative; }
-.levels .arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border-left: 8px solid var(--accent); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-.levels .cap { width: 100%; font-weight: 500; font-size: 13px; color: var(--muted); }
+.levels { margin-bottom: 28px; max-width: 30em; }
+.levels-title { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .05em; margin-bottom: 8px; }
+.meter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.meter li { display: grid; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.meter li::before { content: ""; height: 10px; border-radius: 3px; background: var(--accent); }
+.meter li:nth-child(1)::before { opacity: .25; }
+.meter li:nth-child(2)::before { opacity: .45; }
+.meter li:nth-child(3)::before { opacity: .7; }
+.meter li:nth-child(4) { color: var(--accent); }
+.meter li:first-child::before { border-radius: 999px 3px 3px 999px; }
+.meter li:last-child::before { border-radius: 3px 999px 999px 3px; }
+.levels-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.mk { background: linear-gradient(transparent 60%, var(--accent-soft) 60%); font-weight: 700; color: var(--fg); }
 
 /* Sample problem card */
 .sample { position: relative; background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(47, 111, 174, .14); min-width: 0; margin: 0; overflow: hidden; }
@@ -93,11 +100,6 @@ p { margin: 0; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(-45deg, transparent 0 9px, var(--accent-soft) 9px 10px);
   opacity: .45;
-}
-.sample::after {
-  content: "SAMPLE"; position: absolute; right: -6px; top: 50%; transform: translateY(-50%) rotate(-18deg);
-  font-family: var(--font-display); font-weight: 900; font-size: 64px; letter-spacing: .12em;
-  color: var(--accent); opacity: .08; pointer-events: none;
 }
 .sample > * { position: relative; }
 .sample-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -122,6 +124,7 @@ p { margin: 0; }
 .card .tag { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .05em; }
 .card h3 { font-size: 19px; }
 .card p { color: var(--muted); font-size: 14px; }
+.card .pre-note { font-size: 13px; color: var(--accent); font-weight: 700; }
 .card.price { background: var(--hero); border-color: var(--accent-soft); }
 .card .yen { font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--fg); }
 .card .yen small { font-size: 15px; font-weight: 700; margin-left: 4px; }
@@ -186,10 +189,16 @@ p { margin: 0; }
       <div>
         <p class="eyebrow">共通テスト「情報Ⅰ」専門　オンライン個別指導</p>
         <h1><span class="nw">プログラムを、</span><br><span class="nw"><em>手で追える</em>ようになる。</span></h1>
-        <p class="lead">共通テストの情報Ⅰに絞った1対1の授業です。数回受けるだけで、共通テストレベルの問題に対応できる力がつきます。</p>
-        <div class="levels" aria-label="対応レベル">
-          <span class="lv">初学者</span><span class="arrow" aria-hidden="true"></span><span class="lv top">共通テスト満点レベル</span>
-          <span class="cap">はじめて学ぶ人から満点を狙う人まで、レベルに合わせて教えます。</span>
+        <p class="lead">共通テストの情報Ⅰに絞った1対1の授業です。数回受けるだけで、共通テストレベルの問題に対応できる力がつきます。勉強のことは、LINEで<span class="mk">なんでも</span>相談できます。</p>
+        <div class="levels">
+          <p class="levels-title">対応レベル</p>
+          <ol class="meter">
+            <li>はじめて学ぶ</li>
+            <li>基本の読み取り</li>
+            <li>共通テスト本番形式</li>
+            <li>満点レベル</li>
+          </ol>
+          <p class="levels-cap">初学者から共通テスト満点を狙う人まで、いまのレベルから始められます。</p>
         </div>
         <a class="btn btn-line" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
@@ -223,7 +232,7 @@ p { margin: 0; }
             <tr><td>5</td><td>2</td><td>3</td><td class="hand">44</td></tr>
           </table>
         </div>
-        <p class="sample-note">(09)行目で check ＝ (10 − 4) % 10 ＝ <b>6</b>。表に書き込みながら、1行ずつ値を追っていきます。</p>
+        <p class="sample-note">(09)行目で check ＝ (10 − 4) % 10 ＝ <b>6</b>。表に書き込みながら、1行ずつ値を追っていきます。<br>このほかにも、<span class="mk">共通テスト本番と同じ形式の問題</span>をたくさん用意しています。</p>
       </figure>
     </div>
   </section>
@@ -235,12 +244,13 @@ p { margin: 0; }
         <div class="card">
           <p class="tag">授業内容 1</p>
           <h3>プログラミング</h3>
-          <p>共通テスト用のプログラム表記で書かれた問題を、1行ずつ値を追う「トレース」で解けるようにします。基本の読み取りから、本番の第3問と同じ形式の長文問題まで扱います。</p>
+          <p>共通テスト用のプログラム表記で書かれた問題を、1行ずつ値を追う「トレース」で解けるようにします。基本の読み取りから、本番の第3問と同じ形式の長文問題まで、オリジナル問題を多数用意しています。</p>
         </div>
         <div class="card">
           <p class="tag">授業内容 2</p>
           <h3>過去問・模試の復習</h3>
-          <p>解いた問題を一緒に見直し、どこで考え方がずれたのかを確認します。次に同じ形の問題が出たときの解き方まで整理します。</p>
+          <p>解いた問題を一緒に見直し、どこで考え方がずれたのかを確認します。プログラミングに限らず、情報デザイン、ネットワーク、データの活用など、ほかの分野の問題にも対応します。</p>
+          <p class="pre-note">※ 復習したい模試や問題は、授業の前にLINEで送ってください。</p>
         </div>
         <div class="card price" id="price">
           <p class="tag">料金</p>
@@ -259,13 +269,13 @@ p { margin: 0; }
   <section class="cta" id="contact">
     <div class="wrap">
       <ol class="steps" aria-label="受講の流れ">
-        <li><h3>LINEで相談</h3><p>友だち追加して、いま困っていることを送ってください。</p></li>
+        <li><h3>LINEで相談</h3><p>友だち追加して、気になることを送ってください。内容は<span class="mk">なんでも</span>大丈夫です。</p></li>
         <li><h3>日時を予約</h3><p>都合のよい日時を決めて、お支払いを済ませます。</p></li>
         <li><h3>授業を受ける</h3><p>1回で終えても、続けて受けても大丈夫です。</p></li>
       </ol>
       <div class="cta-box">
-        <h2>相談は無料です</h2>
-        <p>受講の申し込みもLINEから受け付けています。</p>
+        <h2>LINEで、<span class="mk">なんでも</span>相談できます</h2>
+        <p>勉強の進め方、模試の結果、プログラミングの分からない所など、情報Ⅰのことならなんでも聞いてください。相談は無料で、受講の申し込みもLINEから受け付けています。</p>
         <a class="btn btn-line" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
           LINE公式アカウントを追加
@@ -293,6 +303,14 @@ p { margin: 0; }
         <details>
           <summary>授業の日時はどう決めますか？</summary>
           <p>毎回、都合のよい日時を予約していただきます。詳しくはLINEでご相談ください。</p>
+        </details>
+        <details>
+          <summary>模試の復習をお願いするときは？</summary>
+          <p>授業の前に、模試の問題と自分の解答をLINEで送ってください。事前に目を通して、つまずいた所を中心に授業を組み立てます。</p>
+        </details>
+        <details>
+          <summary>授業以外のことも相談できますか？</summary>
+          <p>できます。勉強の進め方や、ほかの科目との時間の配分など、なんでも気軽に送ってください。</p>
         </details>
       </div>
     </div>
