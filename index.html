@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="共通テスト「情報Ⅰ」対策のオンライン個別指導塾。初学者から共通テスト満点レベルまで対応。個別指導60分4,000円、1回から受講できます。">
-<title>情報Ⅰ専門塾 たなかのた</title>
+<title>短期攻略！共通テスト情報Ⅰ たなかのた</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Klee+One:wght@600&display=swap">
@@ -66,6 +66,8 @@ p { margin: 0; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .logo { font-family: var(--font-display); font-weight: 900; font-size: 18px; text-decoration: none; white-space: nowrap; }
 .logo small { font-size: 12px; font-weight: 500; color: var(--muted); margin-right: 8px; }
+.site-header .btn { white-space: nowrap; }
+@media (max-width: 520px) { .logo { line-height: 1.25; } .logo small { display: block; font-size: 11px; margin: 0; } }
 .nav { display: flex; gap: 24px; font-size: 14px; margin-left: auto; margin-right: 8px; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--fg); }
@@ -132,6 +134,7 @@ p { margin: 0; }
 .checks li { padding-left: 22px; position: relative; }
 .checks li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
 .checks li strong { color: var(--accent); }
+.card .pay-note { font-size: 12px; color: var(--muted); margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--accent-soft); }
 
 /* Flow + CTA */
 .cta { background: var(--bg-sub); border-block: 1px solid var(--line); padding-block: 40px; }
@@ -161,6 +164,7 @@ p { margin: 0; }
 /* Footer */
 .site-footer { padding-block: 26px 30px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); background: var(--bg-sub); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; }
+.foot-link { color: var(--fg); margin-left: 12px; }
 .legal { width: 100%; }
 .legal summary { cursor: pointer; color: var(--fg); font-weight: 700; display: inline-block; }
 .legal-table { margin-top: 14px; overflow-x: auto; }
@@ -173,13 +177,13 @@ p { margin: 0; }
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top"><small>情報Ⅰ専門塾</small>たなかのた</a>
+    <a class="logo" href="#top"><small>短期攻略！共通テスト情報Ⅰ</small>たなかのた</a>
     <nav class="nav" aria-label="ページ内リンク">
       <a href="#lessons">授業内容・料金</a>
       <a href="#contact">受講の流れ</a>
       <a href="#faq">よくある質問</a>
     </nav>
-    <a class="btn btn-line btn-sm" href="#" target="_blank" rel="noopener">LINEで相談</a>
+    <a class="btn btn-line btn-sm" href="https://lin.ee/eow7seY" target="_blank" rel="noopener">LINEで相談</a>
   </div>
 </header>
 
@@ -200,7 +204,7 @@ p { margin: 0; }
           </ol>
           <p class="levels-cap">初学者から共通テスト満点を狙う人まで、いまのレベルから始められます。</p>
         </div>
-        <a class="btn btn-line" href="#" target="_blank" rel="noopener">
+        <a class="btn btn-line" href="https://lin.ee/eow7seY" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
           LINEで無料相談する
         </a>
@@ -261,6 +265,7 @@ p { margin: 0; }
             <li>数回の受講で共通テストレベルに</li>
             <li>オンラインで受講できます</li>
           </ul>
+          <p class="pay-note">お支払い：クレジットカード・PayPay・銀行振込</p>
         </div>
       </div>
     </div>
@@ -276,7 +281,7 @@ p { margin: 0; }
       <div class="cta-box">
         <h2>LINEで、<span class="mk">なんでも</span>相談できます</h2>
         <p>勉強の進め方、模試の結果、プログラミングの分からない所など、情報Ⅰのことならなんでも聞いてください。相談は無料で、受講の申し込みもLINEから受け付けています。</p>
-        <a class="btn btn-line" href="#" target="_blank" rel="noopener">
+        <a class="btn btn-line" href="https://lin.ee/eow7seY" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
           LINE公式アカウントを追加
         </a>
@@ -319,21 +324,21 @@ p { margin: 0; }
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; 2026 情報Ⅰ専門塾 たなかのた</span>
-    <span>お問い合わせ：info@example.com</span>
+    <span>&copy; 2026 短期攻略！共通テスト情報Ⅰ【たなかのた】</span>
+    <span>お問い合わせ：tanakanota.joho@gmail.com　<a class="foot-link" href="privacy.html">プライバシーポリシー</a></span>
     <details class="legal" id="legal">
       <summary>特定商取引法に基づく表記</summary>
       <div class="legal-table">
         <table>
-          <tr><th>販売事業者</th><td>情報Ⅰ専門塾 たなかのた</td></tr>
-          <tr><th>運営責任者</th><td>田中 太郎</td></tr>
+          <tr><th>販売事業者</th><td>短期攻略！共通テスト情報Ⅰ【たなかのた】</td></tr>
+          <tr><th>運営責任者</th><td>請求があった場合に遅滞なく開示します</td></tr>
           <tr><th>所在地</th><td>請求があった場合に遅滞なく開示します</td></tr>
           <tr><th>電話番号</th><td>請求があった場合に遅滞なく開示します</td></tr>
-          <tr><th>メールアドレス</th><td>info@example.com</td></tr>
+          <tr><th>メールアドレス</th><td>tanakanota.joho@gmail.com</td></tr>
           <tr><th>販売価格</th><td>個別指導 60分 4,000円（税込）</td></tr>
           <tr><th>商品代金以外の費用</th><td>インターネット接続にかかる通信料はお客様のご負担となります</td></tr>
-          <tr><th>支払方法</th><td>クレジットカード決済</td></tr>
-          <tr><th>支払時期</th><td>授業の予約時にお支払いいただきます</td></tr>
+          <tr><th>支払方法</th><td>クレジットカード・PayPay・銀行振込（いずれもStripeによる決済）</td></tr>
+          <tr><th>支払時期</th><td>授業の予約時に、お送りする決済リンクからお支払いください。授業開始の3時間前までにお支払いが確認できない場合、予約は取り消しとなります。銀行振込は金融機関によって反映に時間がかかる場合があるため、お早めにお振込みください。</td></tr>
           <tr><th>役務の提供時期</th><td>予約した日時にオンラインで授業を行います</td></tr>
           <tr><th>キャンセル・返金</th><td>授業開始の3時間前までのキャンセルは全額返金します。それ以降のキャンセルは返金できません。講師の都合で授業を行えなかった場合は全額返金します。</td></tr>
           <tr><th>動作環境</th><td>ビデオ通話ができるパソコンまたはタブレットと、インターネット環境が必要です</td></tr>
