@@ -231,20 +231,20 @@ p { margin: 0; }
         </a>
       </div>
 
-      <figure class="sample" aria-label="教材のサンプル：共通テスト形式のオリジナル問題（演習⑮）">
+      <figure class="sample" aria-label="教材のサンプル：共通テスト形式のオリジナル問題（演習⑮より）">
         <div class="sample-head">
-          <p class="sample-label">教材サンプル　共通テスト形式のオリジナル問題（演習⑮）</p>
+          <p class="sample-label">教材サンプル　共通テスト形式のオリジナル問題（演習⑮より）</p>
           <span class="badge">SAMPLE</span>
         </div>
         <div class="exam">
-          <p class="q">最大値を求めるつもりのプログラムだが，正しく動いていない。</p>
+          <p class="q">配列 Data の最大値を求めて表示するプログラムである。</p>
           <div class="code2" role="img" aria-label="プログラム（01）〜（07）行目">
             <div class="lns"><span>(01)</span><span>(02)</span><span>(03)</span><span>(04)</span><span>(05)</span><span>(06)</span><span>(07)</span></div>
             <div class="src">
               <div class="cl">Data = [12, 9, 15, 7, 24]</div>
               <div class="cl">n = 要素数(Data)</div>
               <div class="cl">saidai = Data[0]</div>
-              <div class="cl">iを1からn-2まで1ずつ増やしながら繰り返す：</div>
+              <div class="cl">iを1からn-1まで1ずつ増やしながら繰り返す：</div>
               <div class="blk">
                 <div class="cl">もし Data[i] &gt; saidai ならば：</div>
                 <div class="blk"><div class="cl">saidai = Data[i]</div></div>
@@ -252,11 +252,11 @@ p { margin: 0; }
               <div class="cl">表示する(saidai)</div>
             </div>
           </div>
-          <p class="q">このプログラムを正しく直すには，(04)行目の「n-2まで」を「 <span class="bx">ア</span> まで」に変えればよい。空欄 <span class="bx">ア</span> に入れるのに最も適当なものを，後の解答群のうちから一つ選べ。</p>
+          <p class="q">Data の値がすべて負の数（例えば [-8, -3, -12]）のときに，(03)行目を <code>saidai = 0</code> に変えてしまうと， <span class="bx">ア</span> 。空欄 <span class="bx">ア</span> に入れるのに最も適当なものを，後の解答群のうちから一つ選べ。</p>
           <fieldset class="kai">
             <legend><span class="bx">ア</span> の解答群</legend>
-            <ol class="opts four">
-              <li><b>⓪</b><code>n</code></li><li><b>①</b><code>n - 1</code></li><li><b>②</b><code>n - 2</code></li><li><b>③</b><code>n + 1</code></li>
+            <ol class="opts two">
+              <li><b>⓪</b>0 が表示されてしまう</li><li><b>①</b>配列の範囲外を参照してエラーになる</li><li><b>②</b>最小値 -12 が表示される</li><li><b>③</b>正しい最大値 -3 が表示される</li>
             </ol>
           </fieldset>
         </div>
