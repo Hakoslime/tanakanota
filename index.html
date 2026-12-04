@@ -117,6 +117,27 @@ p { margin: 0; }
 .sample-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .sample-note b { color: var(--red); font-weight: 700; }
 
+
+/* Exam-style sample */
+.exam { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 6px; font-size: 13px; line-height: 1.75; }
+.exam .q { text-indent: 1em; margin-bottom: 8px; }
+.exam code { font-family: var(--font-mono); font-size: 12px; }
+.bx { display: inline-block; min-width: 2em; padding: 0 .4em; border: 1.5px solid var(--fg); font-weight: 700; text-align: center; line-height: 1.35; text-indent: 0; font-family: var(--font-body); }
+.code2 { display: flex; gap: 12px; border: 1px solid var(--fg); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; font-family: var(--font-mono); font-size: 12px; line-height: 2; overflow-x: auto; white-space: nowrap; }
+.code2 .lns { display: grid; color: var(--muted); }
+.code2 .src { min-width: 0; }
+.code2 .blk { position: relative; padding-left: 1.3em; }
+.code2 .blk::before { content: ""; position: absolute; left: .35em; top: .3em; bottom: .45em; width: .55em; border-left: 1.5px solid var(--fg); border-bottom: 1.5px solid var(--fg); }
+.kai { border: 1px solid var(--fg); margin: 0 0 10px; padding: 2px 10px 4px; min-width: 0; }
+.kai legend { padding: 0 6px; font-size: 12.5px; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 12px; }
+.opts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 480px) { .exam { padding: 12px 10px 4px; } .code2 { font-size: 10.5px; gap: 8px; padding: 8px; } }
+@media (max-width: 480px) { .opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .opts.two { grid-template-columns: 1fr; } }
+.opts li { display: flex; gap: 6px; align-items: baseline; }
+.opts b { font-weight: 700; flex: none; }
+
 /* Lessons + price */
 .band { padding-block: 48px; }
 .band h2, .faq-sec h2 { font-size: 22px; margin-bottom: 18px; }
@@ -210,33 +231,43 @@ p { margin: 0; }
         </a>
       </div>
 
-      <figure class="sample" aria-label="教材のサンプル：チェックディジットを求めるプログラムとトレース表">
+      <figure class="sample" aria-label="教材のサンプル：共通テスト形式のオリジナル問題（演習⑮）">
         <div class="sample-head">
-          <p class="sample-label">教材サンプル　共通テスト形式の問題より（チェックディジット）</p>
+          <p class="sample-label">教材サンプル　共通テスト形式のオリジナル問題（演習⑮）</p>
           <span class="badge">SAMPLE</span>
         </div>
-<pre class="code"><span class="ln">(01)</span>Bangou = [3, 8, 5, 0, 6, 2]
-<span class="ln">(02)</span>goukei = 0
-<span class="ln">(03)</span>iを0から要素数(Bangou) - 1まで1ずつ増やしながら繰り返す：
-<span class="ln">(04)</span>    もし i % 2 == 0 ならば：
-<span class="ln">(05)</span>        omomi = 1
-<span class="ln">(06)</span>    そうでなければ：
-<span class="ln">(07)</span>        omomi = 3
-<span class="ln">(08)</span>    goukei = goukei + Bangou[i] * omomi
-<span class="ln">(09)</span>check = (10 - goukei % 10) % 10
-<span class="ln">(10)</span>表示する("チェックディジット：", check)</pre>
-        <div class="trace-scroll">
-          <table class="trace">
-            <tr><th>i</th><th>Bangou[i]</th><th>omomi</th><th>goukei</th></tr>
-            <tr><td>0</td><td>3</td><td>1</td><td class="hand">3</td></tr>
-            <tr><td>1</td><td>8</td><td>3</td><td class="hand">27</td></tr>
-            <tr><td>2</td><td>5</td><td>1</td><td class="hand">32</td></tr>
-            <tr><td>3</td><td>0</td><td>3</td><td class="hand">32</td></tr>
-            <tr><td>4</td><td>6</td><td>1</td><td class="hand">38</td></tr>
-            <tr><td>5</td><td>2</td><td>3</td><td class="hand">44</td></tr>
-          </table>
+        <div class="exam">
+          <p class="q">最大値を求めるつもりのプログラムだが，正しく動いていない。実際に表示される値を確かめ，どこが間違っているか考える。</p>
+          <div class="code2" role="img" aria-label="プログラム（01）〜（07）行目">
+            <div class="lns"><span>(01)</span><span>(02)</span><span>(03)</span><span>(04)</span><span>(05)</span><span>(06)</span><span>(07)</span></div>
+            <div class="src">
+              <div class="cl">Data = [12, 9, 15, 7, 24]</div>
+              <div class="cl">n = 要素数(Data)</div>
+              <div class="cl">saidai = Data[0]</div>
+              <div class="cl">iを1からn-2まで1ずつ増やしながら繰り返す：</div>
+              <div class="blk">
+                <div class="cl">もし Data[i] &gt; saidai ならば：</div>
+                <div class="blk"><div class="cl">saidai = Data[i]</div></div>
+              </div>
+              <div class="cl">表示する(saidai)</div>
+            </div>
+          </div>
+          <p class="q">表示される値を確かめたあと，次の文章の空欄 <span class="bx">ア</span>・<span class="bx">イ</span> に入れるのに最も適当なものを，後の解答群のうちから一つずつ選べ。</p>
+          <p class="q">「このプログラムを正しく直すには，(04)行目の「n-2まで」を「 <span class="bx">ア</span> まで」に変えればよい。また，直したプログラムで，Data の値がすべて負の数（例えば [-8, -3, -12]）のときに，(03)行目を <code>saidai = 0</code> に変えてしまうと， <span class="bx">イ</span> 。」</p>
+          <fieldset class="kai">
+            <legend><span class="bx">ア</span> の解答群</legend>
+            <ol class="opts four">
+              <li><b>⓪</b><code>n</code></li><li><b>①</b><code>n - 1</code></li><li><b>②</b><code>n - 2</code></li><li><b>③</b><code>n + 1</code></li>
+            </ol>
+          </fieldset>
+          <fieldset class="kai">
+            <legend><span class="bx">イ</span> の解答群</legend>
+            <ol class="opts two">
+              <li><b>⓪</b>0 が表示されてしまう</li><li><b>①</b>配列の範囲外を参照してエラーになる</li><li><b>②</b>最小値 -12 が表示される</li><li><b>③</b>正しい最大値 -3 が表示される</li>
+            </ol>
+          </fieldset>
         </div>
-        <p class="sample-note">(09)行目で check ＝ (10 − 4) % 10 ＝ <b>6</b>。表に書き込みながら、1行ずつ値を追っていきます。<br>このほかにも、<span class="mk">共通テスト本番と同じ形式の問題</span>をたくさん用意しています。</p>
+        <p class="sample-note">本番と同じく、プログラムを読み、空欄に入るものを解答群から選ぶ形式です。<br>このほかにも、<span class="mk">共通テスト本番と同じ形式のオリジナル問題</span>をたくさん用意しています。</p>
       </figure>
     </div>
   </section>
@@ -248,7 +279,7 @@ p { margin: 0; }
         <div class="card">
           <p class="tag">授業内容 1</p>
           <h3>プログラミング</h3>
-          <p>共通テスト用のプログラム表記で書かれた問題を、1行ずつ値を追う「トレース」で解けるようにします。基本の読み取りから、本番の第3問と同じ形式の長文問題まで、オリジナル問題を多数用意しています。</p>
+          <p>共通テスト用のプログラム表記で書かれた問題を、変数の値を自分でメモしながら1行ずつ読み解き、解けるようにします。基本の読み取りから、本番の第3問と同じ形式の長文問題まで、オリジナル問題を多数用意しています。</p>
         </div>
         <div class="card">
           <p class="tag">授業内容 2</p>
